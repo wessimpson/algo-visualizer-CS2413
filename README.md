@@ -52,14 +52,34 @@ The graphs used in each visualizer are currently hardcoded based on specific pro
 ### Dijkstra's Algorithm
 Computes shortest paths from a source vertex to all other vertices in a graph with non-negative edge weights. Uses a priority queue with EXTRACT-MIN and DECREASE-KEY operations.
 
+```bash
+python dijkstra/dijkstra.py
+python dijkstra/dijkstra.py --auto --delay=1.0
+```
+
 ### Bellman-Ford Algorithm
 Computes shortest paths from a source vertex, supporting negative edge weights. Runs |V|-1 iterations of edge relaxation and detects negative-weight cycles.
+
+```bash
+python bellman-ford/bellman_ford.py
+python bellman-ford/bellman_ford.py --auto --delay=1.0
+```
 
 ### Breadth-First Search (BFS)
 Explores vertices level by level using a queue. Computes shortest paths (by edge count) in unweighted graphs. Tracks vertex colors (WHITE/GRAY/BLACK) and discovery distances.
 
+```bash
+python BFS/bfs.py
+python BFS/bfs.py --auto --delay=1.0
+```
+
 ### Depth-First Search (DFS)
 Explores as deep as possible before backtracking. Records discovery and finish times for each vertex. Forms the basis for topological sort and SCC algorithms.
+
+```bash
+python DFS/dfs.py
+python DFS/dfs.py --auto --delay=1.0
+```
 
 ### Strongly Connected Components (SCC)
 Uses Kosaraju's Algorithm:
@@ -67,6 +87,11 @@ Uses Kosaraju's Algorithm:
 2. Create transpose graph G^T (reverse all edges)
 3. Run DFS on G^T in decreasing finish time order
 4. Each DFS tree is a strongly connected component
+
+```bash
+python SCC/scc.py
+python SCC/scc.py --auto --delay=1.0
+```
 
 ## Pseudocode References
 
