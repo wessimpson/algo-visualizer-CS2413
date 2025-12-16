@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Claude
+.claude/
+
+# Images - Problem set graphs, example graphs, and theory images
+# (Keeping only pseudocode/algorithm reference images)
+
+# Bellman-Ford
+bellman-ford/bellman-ford-pset.jpeg
+
+# BFS
+BFS/BFS-example-graph.jpeg
+BFS/BFS-pset.jpeg
+
+# DFS
+DFS/DFS-example-graph.jpeg
+DFS/DFS-pset.jpeg
+DFS/incorrect-graph.jpeg
+
+# Dijkstra
+dijkstra/correct-graph-dijkstra.jpeg
+dijkstra/dijkstra-graph-pset1.jpeg
+dijkstra/dijkstra-graph-pset2.jpeg
+dijkstra/incorrect-graph-dijkstra.jpeg
+
+# SCC
+SCC/SCC-definition.jpeg
+SCC/SCC-example-graph.jpeg
+SCC/SCC-overview.jpeg
+SCC/SCC-pset-answer.jpeg
+SCC/SCC-transpose-info.jpeg
+
