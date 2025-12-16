@@ -40,42 +40,28 @@ console = Console()
 
 
 # =============================================================================
-# GRAPH DEFINITION (from problem set - SCC problem)
+# GRAPH DEFINITIONS
 # =============================================================================
-# Graph with vertices: q, r, s, t, u, v, w, x, y, z
-# Directed graph for DFS
 
-def create_graph():
-    G = nx.DiGraph()  # Directed graph for DFS
-
-    # Add nodes (vertices) - alphabetical order for processing
-    nodes = ['q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
-    G.add_nodes_from(nodes)
-
-    # Add directed edges (from the problem set graph)
-    edges = [
-        ('q', 's'),  # q -> s
-        ('q', 't'),  # q -> t
-        ('q', 'w'),  # q -> w
-        ('s', 'v'),  # s -> v
-        ('v', 'w'),  # v -> w
-        ('w', 's'),  # w -> s (back edge, creates cycle)
-        ('t', 'x'),  # t -> x
-        ('t', 'y'),  # t -> y
-        ('x', 'z'),  # x -> z
-        ('z', 'x'),  # z -> x (back edge, creates cycle)
-        ('y', 'q'),  # y -> q (back edge, creates cycle)
-        ('r', 'u'),  # r -> u
-        ('r', 'y'),  # r -> y (cross edge)
-        ('u', 'y'),  # u -> y (cross edge)
-    ]
-
-    G.add_edges_from(edges)
-    return G
-
-
-# Adjacency list for easy lookup (alphabetical order within each list)
-adj_list = {
+# Graph 1: SCC problem graph with vertices q, r, s, t, u, v, w, x, y, z
+GRAPH1_NODES = ['q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+GRAPH1_EDGES = [
+    ('q', 's'),  # q -> s
+    ('q', 't'),  # q -> t
+    ('q', 'w'),  # q -> w
+    ('s', 'v'),  # s -> v
+    ('v', 'w'),  # v -> w
+    ('w', 's'),  # w -> s (back edge, creates cycle)
+    ('t', 'x'),  # t -> x
+    ('t', 'y'),  # t -> y
+    ('x', 'z'),  # x -> z
+    ('z', 'x'),  # z -> x (back edge, creates cycle)
+    ('y', 'q'),  # y -> q (back edge, creates cycle)
+    ('r', 'u'),  # r -> u
+    ('r', 'y'),  # r -> y (cross edge)
+    ('u', 'y'),  # u -> y (cross edge)
+]
+GRAPH1_ADJ = {
     'q': ['s', 't', 'w'],
     'r': ['u', 'y'],
     's': ['v'],
@@ -87,6 +73,71 @@ adj_list = {
     'y': ['q'],
     'z': ['x'],
 }
+GRAPH1_POS = {
+    'q': (2, 3),
+    's': (0.5, 2),
+    'v': (0, 1),
+    'w': (1.5, 1),
+    't': (3, 2),
+    'x': (3, 1),
+    'z': (3, 0),
+    'y': (4.5, 1),
+    'r': (5.5, 3),
+    'u': (6, 2),
+}
+
+# Graph 2: Problem set graph with vertices A, B, C, D, F, I, J
+# Tie-breaking: alphabetical order
+GRAPH2_NODES = ['A', 'B', 'C', 'D', 'F', 'I', 'J']
+GRAPH2_EDGES = [
+    ('A', 'B'),  # A -> B
+    ('A', 'D'),  # A -> D
+    ('B', 'C'),  # B -> C
+    ('C', 'D'),  # C -> D
+    ('C', 'I'),  # C -> I
+    ('F', 'D'),  # F -> D
+    ('J', 'F'),  # J -> F
+]
+GRAPH2_ADJ = {
+    'A': ['B', 'D'],  # alphabetical order
+    'B': ['C'],
+    'C': ['D', 'I'],  # alphabetical order
+    'D': [],
+    'F': ['D'],
+    'I': [],
+    'J': ['F'],
+}
+GRAPH2_POS = {
+    'A': (0, 2),
+    'B': (0, 1),
+    'C': (1.5, 1),
+    'D': (1.5, 2),
+    'F': (3, 2),
+    'I': (3, 1),
+    'J': (4.5, 2),
+}
+
+
+def create_graph(graph_num=1):
+    """Create the specified graph."""
+    G = nx.DiGraph()
+
+    if graph_num == 1:
+        G.add_nodes_from(GRAPH1_NODES)
+        G.add_edges_from(GRAPH1_EDGES)
+    else:
+        G.add_nodes_from(GRAPH2_NODES)
+        G.add_edges_from(GRAPH2_EDGES)
+
+    return G
+
+
+def get_graph_data(graph_num=1):
+    """Get nodes, adjacency list, and positions for the specified graph."""
+    if graph_num == 1:
+        return GRAPH1_NODES, GRAPH1_ADJ, GRAPH1_POS
+    else:
+        return GRAPH2_NODES, GRAPH2_ADJ, GRAPH2_POS
 
 
 # =============================================================================
@@ -121,22 +172,6 @@ class DFSState:
 # =============================================================================
 # VISUALIZATION
 # =============================================================================
-
-def get_positions():
-    """Fixed positions matching the problem set layout."""
-    return {
-        'q': (2, 3),
-        's': (0.5, 2),
-        'v': (0, 1),
-        'w': (1.5, 1),
-        't': (3, 2),
-        'x': (3, 1),
-        'z': (3, 0),
-        'y': (4.5, 1),
-        'r': (5.5, 3),
-        'u': (6, 2),
-    }
-
 
 def draw_graph(G, pos, state, active_node=None, active_edge=None,
                newly_discovered=None, just_finished=None, call_stack=None):
@@ -377,7 +412,7 @@ def get_root(state, v):
 # MAIN VISUALIZER
 # =============================================================================
 
-def dfs_visualizer(step_delay=1.5, auto_mode=False):
+def dfs_visualizer(step_delay=1.5, auto_mode=False, graph_num=1):
     """
     Run DFS with visualization.
 
@@ -403,12 +438,16 @@ def dfs_visualizer(step_delay=1.5, auto_mode=False):
     8   time = time + 1
     9   u.f = time
     10  u.color = BLACK
+
+    Args:
+        step_delay: Delay between steps in auto mode
+        auto_mode: If True, run automatically without user input
+        graph_num: Which graph to use (1 or 2)
     """
 
-    # Create graph
-    G = create_graph()
-    pos = get_positions()
-    nodes = ['q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']  # Alphabetical order
+    # Create graph and get graph data
+    G = create_graph(graph_num)
+    nodes, adj_list, pos = get_graph_data(graph_num)
 
     # Initialize DFS state
     state = DFSState()
@@ -445,7 +484,7 @@ def dfs_visualizer(step_delay=1.5, auto_mode=False):
         "8   time = time + 1           [dim]// finished[/dim]\n"
         "9   u.f = time\n"
         "10  u.color = BLACK\n\n"
-        f"Graph: |V| = 10, |E| = 15    Processing order: alphabetical\n\n"
+        f"Graph {graph_num}: |V| = {len(nodes)}, |E| = {G.number_of_edges()}    Processing order: alphabetical\n\n"
         "[bold]Color meanings:[/bold]\n"
         "  [dim]WHITE[/dim] = undiscovered\n"
         "  [blue]GRAY[/blue] = discovered, in progress (on stack)\n"
@@ -615,9 +654,25 @@ if __name__ == "__main__":
             except:
                 pass
 
+    # Get graph number from args if provided (default: 1)
+    graph_num = 1
+    for arg in sys.argv:
+        if arg.startswith('--graph='):
+            try:
+                graph_num = int(arg.split('=')[1])
+                if graph_num not in [1, 2]:
+                    console.print("[red]Invalid graph number. Use --graph=1 or --graph=2[/red]")
+                    sys.exit(1)
+            except:
+                console.print("[red]Invalid graph number. Use --graph=1 or --graph=2[/red]")
+                sys.exit(1)
+
     console.print("\n[bold]DFS (Depth-First Search) Visualizer[/bold]")
     console.print("[dim]Interactive mode: Press Enter to advance each step[/dim]")
     console.print("[dim]Auto mode: Use --auto flag (e.g., python dfs.py --auto)[/dim]")
-    console.print("[dim]Adjust speed: Use --delay=X flag (e.g., --delay=0.5)[/dim]\n")
+    console.print("[dim]Adjust speed: Use --delay=X flag (e.g., --delay=0.5)[/dim]")
+    console.print("[dim]Select graph: Use --graph=N flag (e.g., --graph=2)[/dim]")
+    console.print("[dim]  Graph 1: q,r,s,t,u,v,w,x,y,z (SCC problem)[/dim]")
+    console.print("[dim]  Graph 2: A,B,C,D,F,I,J (alphabetical tie-breaking)[/dim]\n")
 
-    dfs_visualizer(step_delay=delay, auto_mode=auto_mode)
+    dfs_visualizer(step_delay=delay, auto_mode=auto_mode, graph_num=graph_num)
